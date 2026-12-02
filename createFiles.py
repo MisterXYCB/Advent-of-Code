@@ -3,15 +3,15 @@ import os
 from vars import COOKIE
 
 def getYear() -> str:
-    year = input("Enter the year in which the files should be created. (2015-2025) ").strip()
-    if(2014 < int(year) < 2026):
+    year = input("Enter the year in which the files should be created. (2015-2026) ").strip()
+    if(2014 < int(year) < 2027):
         return year
     print("Not a valid year!")
     return getYear()
 
 def getDay(year: int) -> str:
     match year:
-        case 2025:
+        case _ if year >= 2025:
             day = input("Enter the day. (1-12) (Current year not all days are released!) ").strip()
             if(0 < int(day) < 13):
                 return day
